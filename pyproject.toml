@@ -1,0 +1,14 @@
+[project]
+name = "comfyui-scail2-multi-cond-offline"
+description = "Offline-ready, memory-guarded repackaging of comfyui_scail2_multi_cond with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-scail2-multi-cond-offline"
+Upstream = "https://github.com/TTPlanetPig/comfyui_scail2_multi_cond.git"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "comfyui_scail2_multi_cond (Offline)"
+Icon = ""
