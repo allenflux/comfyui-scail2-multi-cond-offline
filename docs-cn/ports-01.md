@@ -1,4 +1,4 @@
-# comfyui\_scail2\_multi\_cond · 接线图册
+# SCAIL2 Multi-Cond · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `SCAIL2MultiReferenceColoredMask`　·　菜单 `SCAIL-2/Scheduled`
 
-```mermaid
-flowchart LR
-    N["SCAIL-2 Multi Reference Colored Mask"]
-    A["driving_track_data · SAM3_TRACK_DATA<br/>reference_count · INT<br/>object_indices · STRING<br/>sort_by · COMBO<br/>另有 1 项"] -->|必填| N
-    B["reference_1_track_data · SAM3_TRACK_DATA<br/>reference_2_track_data · SAM3_TRACK_DATA<br/>reference_3_track_data · SAM3_TRACK_DATA<br/>reference_4_track_data · SAM3_TRACK_DATA<br/>另有 4 项"] -->|可选| N
-    N -->|输出| Z["pose_video_mask · IMAGE<br/>reference_1_mask · IMAGE<br/>reference_2_mask · IMAGE<br/>reference_3_mask · IMAGE<br/>另有 6 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SCAIL-2 Multi Reference Colored Mask · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -65,17 +55,7 @@ flowchart LR
 
 工作流标识 `SCAIL2ScheduledLongVideo`　·　菜单 `SCAIL-2/Scheduled`
 
-```mermaid
-flowchart LR
-    N["SCAIL-2 Scheduled Long Video"]
-    A["model · MODEL<br/>clip · CLIP<br/>vae · VAE<br/>sampler · SAMPLER<br/>另有 13 项"] -->|必填| N
-    B["pose_video_mask · IMAGE<br/>reference_1 · IMAGE<br/>reference_1_mask · IMAGE<br/>reference_2 · IMAGE<br/>另有 13 项"] -->|可选| N
-    N -->|输出| Z["frames · IMAGE<br/>used_pose_video_mask · IMAGE<br/>used_reference_mask_timeline · IMAGE<br/>summary · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SCAIL-2 Scheduled Long Video · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -124,17 +104,7 @@ flowchart LR
 
 工作流标识 `SCAIL2ScheduledLongVideoWithSAM`　·　菜单 `SCAIL-2/Scheduled`
 
-```mermaid
-flowchart LR
-    N["SCAIL-2 Scheduled Long Video (Internal SAM)"]
-    A["model · MODEL<br/>clip · CLIP<br/>vae · VAE<br/>sampler · SAMPLER<br/>另有 19 项"] -->|必填| N
-    B["sam_model · MODEL<br/>sam_conditioning · CONDITIONING<br/>reference_1 · IMAGE<br/>reference_2 · IMAGE<br/>另有 6 项"] -->|可选| N
-    N -->|输出| Z["frames · IMAGE<br/>used_pose_video_mask · IMAGE<br/>used_reference_mask_timeline · IMAGE<br/>summary · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SCAIL-2 Scheduled Long Video (Internal SAM) · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -182,15 +152,7 @@ flowchart LR
 
 工作流标识 `SCAIL2SegmentPlanBuilder`　·　菜单 `SCAIL-2/Scheduled`
 
-```mermaid
-flowchart LR
-    N["SCAIL-2 Segment Plan Builder"]
-    A["segment_count · INT<br/>segment_1_frames · INT<br/>segment_1_reference · INT<br/>segment_1_prompt · STRING<br/>另有 37 项"] -->|必填| N
-    N -->|输出| Z["segment_plan · STRING<br/>summary · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SCAIL-2 Segment Plan Builder · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -244,15 +206,7 @@ flowchart LR
 
 工作流标识 `SCAIL2SegmentPlanner`　·　菜单 `SCAIL-2/Scheduled`
 
-```mermaid
-flowchart LR
-    N["SCAIL-2 Segment Planner"]
-    A["segment_plan · STRING<br/>max_frames · INT<br/>pose_frame_count · INT<br/>max_chunk_frames · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["summary · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SCAIL-2 Segment Planner · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -269,17 +223,7 @@ flowchart LR
 
 工作流标识 `SCAIL2ChunkKeyframeExtractor`　·　菜单 `SCAIL-2/Scheduled/Chunk Plan`
 
-```mermaid
-flowchart LR
-    N["SCAIL-2 Chunk Keyframe Extractor"]
-    A["video · IMAGE<br/>mode · COMBO<br/>max_chunk_frames · INT<br/>overlap_frames · INT<br/>另有 5 项"] -->|必填| N
-    B["planner_summary · STRING"] -->|可选| N
-    N -->|输出| Z["boundary_anchor_frames · IMAGE<br/>new_chunk_start_frames · IMAGE<br/>paired_keyframes · IMAGE<br/>contact_sheet · IMAGE<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SCAIL-2 Chunk Keyframe Extractor · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -305,15 +249,7 @@ flowchart LR
 
 工作流标识 `SCAIL2KeyframeMatrixViewer`　·　菜单 `SCAIL-2/Scheduled/Chunk Plan`
 
-```mermaid
-flowchart LR
-    N["SCAIL-2 Keyframe Matrix Viewer"]
-    A["paired_keyframes · IMAGE<br/>summary · STRING<br/>filename_prefix · STRING<br/>save_location · COMBO<br/>另有 1 项"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SCAIL-2 Keyframe Matrix Viewer · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -331,15 +267,7 @@ flowchart LR
 
 工作流标识 `SCAIL2AlignReferenceFaceToCrop`　·　菜单 `SCAIL-2/Scheduled/Face Detail`
 
-```mermaid
-flowchart LR
-    N["SCAIL-2 Align Reference Face To Crop"]
-    A["face_crop_video · IMAGE<br/>reference_image · IMAGE<br/>target_frame_index · INT<br/>face_scale · FLOAT<br/>另有 13 项"] -->|必填| N
-    N -->|输出| Z["aligned_reference_image · IMAGE<br/>debug_preview · IMAGE<br/>summary · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SCAIL-2 Align Reference Face To Crop · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -370,15 +298,7 @@ flowchart LR
 
 工作流标识 `SCAIL2FaceCompositeBack`　·　菜单 `SCAIL-2/Scheduled/Face Detail`
 
-```mermaid
-flowchart LR
-    N["SCAIL-2 Face Composite Back"]
-    A["full_body_video · IMAGE<br/>refined_face_video · IMAGE<br/>crop_masks · MASK<br/>crop_manifest · STRING<br/>另有 10 项"] -->|必填| N
-    N -->|输出| Z["frames · IMAGE<br/>summary · STRING<br/>debug_preview · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SCAIL-2 Face Composite Back · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -406,17 +326,7 @@ flowchart LR
 
 工作流标识 `SCAIL2HeadTrackCrop`　·　菜单 `SCAIL-2/Scheduled/Face Detail`
 
-```mermaid
-flowchart LR
-    N["SCAIL-2 Head Track Crop"]
-    A["full_body_video · IMAGE<br/>crop_padding_ratio · FLOAT<br/>square_align · INT<br/>temporal_smoothing · FLOAT<br/>另有 7 项"] -->|必填| N
-    B["head_masks · MASK<br/>sam_model · MODEL<br/>head_conditioning · CONDITIONING"] -->|可选| N
-    N -->|输出| Z["face_crop_video · IMAGE<br/>crop_masks · MASK<br/>crop_manifest · STRING<br/>debug_preview · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SCAIL-2 Head Track Crop · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
