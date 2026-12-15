@@ -1,53 +1,90 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="SCAIL2 Multi-Cond · 逐帧跟踪头部并对齐多位人物的参考脸"></h1>
+# SCAIL2 Multi-Cond
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/085-scail-segment-plan.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-为 SCAIL2 长视频规划分段和关键帧，用彩色遮罩区分多个参考对象。还可以跟踪头部、对齐参考人脸，再把处理后的区域合成回原帧。
+## 简介
 
-## 使用示例
+为 SCAIL2 长视频规划分段和关键帧，用彩色遮罩区分多个参考对象。
 
-![准备视频与参考人像 → 跟踪头部并裁剪 → 将参考人脸对齐到裁剪区 → 把处理结果合成回原帧](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 可调节头部跟踪的时间平滑度和裁剪边距
+- 参考人脸对齐支持缩放与横纵偏移
+- 回贴时可调整边缘羽化和颜色校正方式
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [SCAIL-2 Head Track Crop](docs-cn/ports-01.md#node-10) · `crop_mode`  
+  `center_follow` · `fixed_canvas`
+- [SCAIL-2 Head Track Crop](docs-cn/ports-01.md#node-10) · `mask_component_mode`  
+  `largest` · `all`
+- [SCAIL-2 Align Reference Face To Crop](docs-cn/ports-01.md#node-8) · `padding_mode`  
+  `edge` · `reflect` · `black` · `white` · `mean`
+- [SCAIL-2 Align Reference Face To Crop](docs-cn/ports-01.md#node-8) · `provider`  
+  `auto` · `cuda` · `cpu`
+- [SCAIL-2 Align Reference Face To Crop](docs-cn/ports-01.md#node-8) · `window_fit_mode`  
+  `shift_inside_reference` · `strict_alignment`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 10 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>跟踪头部并对齐参考人脸</summary>
+
+处理长视频时，先规划分段与关键帧，用不同颜色的遮罩区分多个参考对象。跟踪头部并裁剪后，将参考人脸对齐到局部区域，再合成回原帧。
+
+相关节点　[SCAIL-2 Head Track Crop](docs-cn/ports-01.md#node-10) · [SCAIL-2 Align Reference Face To Crop](docs-cn/ports-01.md#node-8) · [SCAIL-2 Face Composite Back](docs-cn/ports-01.md#node-9)
+
+![跟踪头部并对齐参考人脸](docs-cn/art/workflow.svg)
+
+![SCAIL-2 Head Track Crop 接线图](docs-cn/art/node-010.svg)
+
+</details>
+
+<details>
+<summary>规划两个连续片段</summary>
+
+为红纸和绿纸两个场景各分配 `49` 帧，设置 `5` 帧重叠和 `81` 帧分块上限。
+
+示例节点　[SCAIL-2 Segment Planner](docs-cn/ports-01.md#node-5)
+
+![规划两个连续片段](docs-cn/art/node-005.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+[规划两个连续片段 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/085-scail-segment-plan.json)
+
+预览文本应包含 `"total_frames": 98`。
+
+[为四段视频分别设置参考图 · JSON](workflow/SCAIL2_scheduled_long_video_template.json) · [用内置 SAM 跟踪引导分段生成 · JSON](workflow/comfyui_scail2_multi_cond_sample_internal.json)
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.3**　·　**10** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-scail2-multi-cond-offline@1.0.3 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **SCAIL-2 Multi Reference Colored Mask**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `SCAIL-2 Head Track Crop`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [SCAIL-2 Multi Reference Colored Mask](docs-cn/ports-01.md#node-1) | `SCAIL2MultiReferenceColoredMask` | 5 / 8 | `IMAGE` · `STRING` |
-| [SCAIL-2 Scheduled Long Video](docs-cn/ports-01.md#node-2) | `SCAIL2ScheduledLongVideo` | 17 / 17 | `IMAGE` · `STRING` |
-| [SCAIL-2 Scheduled Long Video (Internal SAM)](docs-cn/ports-01.md#node-3) | `SCAIL2ScheduledLongVideoWithSAM` | 23 / 10 | `IMAGE` · `STRING` |
-| [SCAIL-2 Segment Plan Builder](docs-cn/ports-01.md#node-4) | `SCAIL2SegmentPlanBuilder` | 41 / 0 | `STRING` |
-| [SCAIL-2 Segment Planner](docs-cn/ports-01.md#node-5) | `SCAIL2SegmentPlanner` | 5 / 0 | `STRING` |
-| [SCAIL-2 Chunk Keyframe Extractor](docs-cn/ports-01.md#node-6) | `SCAIL2ChunkKeyframeExtractor` | 9 / 1 | `IMAGE` · `STRING` |
-| [SCAIL-2 Keyframe Matrix Viewer](docs-cn/ports-01.md#node-7) | `SCAIL2KeyframeMatrixViewer` | 5 / 0 | 执行终点 |
-| [SCAIL-2 Align Reference Face To Crop](docs-cn/ports-01.md#node-8) | `SCAIL2AlignReferenceFaceToCrop` | 17 / 0 | `IMAGE` · `STRING` |
-| [SCAIL-2 Face Composite Back](docs-cn/ports-01.md#node-9) | `SCAIL2FaceCompositeBack` | 14 / 0 | `IMAGE` · `STRING` |
-| [SCAIL-2 Head Track Crop](docs-cn/ports-01.md#node-10) | `SCAIL2HeadTrackCrop` | 11 / 3 | `IMAGE` · `MASK` · `STRING` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
